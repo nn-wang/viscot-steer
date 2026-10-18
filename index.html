@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viscot-steer: Disentangling and Transferring Visual Chain-of-Thought via Activation Steering</title>
+  <meta name="description" content="Training-free transfer of visual chain-of-thought across heterogeneous vision-language models through disentangled, phase-aware activation steering.">
+  <meta name="theme-color" content="#E3F3FC">
+  <link rel="canonical" href="https://nn-wang.github.io/viscot-steer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Viscot-steer: Disentangling and Transferring Visual Chain-of-Thought via Activation Steering">
+  <meta property="og:description" content="Training-free transfer of visual chain-of-thought through disentangled, phase-aware activation steering.">
+  <meta property="og:url" content="https://nn-wang.github.io/viscot-steer/">
+  <meta property="og:image" content="https://nn-wang.github.io/viscot-steer/assets/figures/teaser.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles/theme.css"><link rel="stylesheet" href="styles/components.css"><link rel="stylesheet" href="styles/paper.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-elevated="false"><div class="nav-shell">
+  <a class="brand" href="#top"><span class="brand-mark">V↗</span><span class="brand-copy">Viscot-steer</span></a>
+  <nav aria-label="Main navigation"><button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button><div class="nav-links" id="nav-links">
+  <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#examples">Examples</a><a href="#citation">Citation</a>
+  </div></nav>
+</div></header>
+<main id="main">
+<section class="hero section-shell" id="top">
+  <p class="eyebrow">Visual Chain-of-Thought · Activation Steering</p>
+  <h1>Viscot-steer<span>Disentangling and Transferring<br class="desktop-break"> Visual Chain-of-Thought<br class="desktop-break"> via Activation Steering</span></h1>
+  <p class="subtitle">Transfer “thinking with images” to a new model.<br>Separate what to transfer, where to steer, and when to intervene.</p>
+  <div class="authors" id="authors" aria-label="Authors"></div>
+  <div class="resource-row"><a class="resource-link featured" href="#method">Explore the method ↗</a><a class="resource-link" href="#results">View results</a><a class="resource-link" href="#citation">BibTeX</a></div>
+</section>
+<section class="tldr section-shell" aria-labelledby="tldr-title"><div class="tldr-label" id="tldr-title">TL;DR</div><p>Transfer visual-CoT without retraining. Extract separate <em>grounding</em> and <em>reasoning</em> vectors, align them across models, and steer each one only at the layer and generation phase where it is needed.</p></section>
+<figure class="figure-card section-shell hero-figure"><a href="assets/figures/teaser.png" target="_blank" rel="noopener" aria-label="Open the teaser figure at full resolution"><img src="assets/figures/teaser.png" width="2400" height="1280" alt="Viscot-steer contrasts separate grounding and reasoning vectors with unified steering, showing layer and stage specialization and Qwen3-VL-4B benchmark results."></a><figcaption><strong>The central idea.</strong> Visual-CoT combines two capabilities with different roles and preferred model depths. Disentangling them makes transfer more targeted.</figcaption></figure>
+<section class="metrics section-shell" aria-label="At a glance"><div class="metric"><strong>0</strong><span>Model-parameter updates during transfer</span></div><div class="metric"><strong>5</strong><span>Target LVLMs in the DeepEyes experiments</span></div><div class="metric"><strong>5</strong><span>Main benchmarks across three task families</span></div></section>
+<section class="content-section section-shell" id="overview"><div class="section-heading"><span class="section-index">01</span><div><p class="kicker">The research question</p><h2>Can visual-CoT travel<br>across models?</h2></div></div>
+<div class="prose-grid"><div class="lead"><p>“Thinking with images” is powerful. Relearning it for every backbone is expensive.</p><p class="lead-secondary">Viscot-steer transfers these capabilities through inference-time interventions in hidden activations.</p></div><div class="body-copy"><p id="abstract"></p></div></div>
+<div class="contribution-strip"><div><b>What</b><span>Disentangled grounding & reasoning</span></div><div><b>Where</b><span>Capability-specific model layers</span></div><div><b>When</b><span>Corresponding generation phases</span></div></div>
+</section>
+<section class="content-section band" id="method"><div class="section-shell"><div class="section-heading"><span class="section-index">02</span><div><p class="kicker">The framework</p><h2>Disentangle. Align. Steer.</h2></div></div>
+<div class="method-grid"><article class="method-card" data-step="01"><h3>Extract two capability vectors</h3><p>Keep the image and question fixed. Compare visual-CoT prompting with a no-grounding or no-reasoning counterpart, and average activation differences at capability-specific source layers.</p></article><article class="method-card" data-step="02"><h3>Align across architectures</h3><p>Use LMN frequency-domain resampling to match the target hidden dimension, then restore the source-vector norm. Neither the source nor the target model is updated.</p></article><article class="method-card" data-step="03"><h3>Route by generation phase</h3><p>Inject the grounding vector during bounding-box prediction and the reasoning vector during reasoning-trace generation. Leave final-answer generation unsteered.</p></article></div>
+<figure class="figure-card"><a href="assets/figures/overview.png" target="_blank" rel="noopener" aria-label="Open the method figure at full resolution"><img loading="lazy" src="assets/figures/overview.png" width="2400" height="1600" alt="Pipeline of contrastive vector extraction, LMN dimension alignment, and phase-aware grounding and reasoning activation steering."></a><figcaption><strong>Method overview.</strong> A source visual-CoT model provides two capability directions. The target model receives each direction at the appropriate depth and phase.</figcaption></figure>
+<div class="phase-explorer"><p class="kicker">Explore the routing policy</p><h3>One generation, different interventions.</h3><div class="demo-tabs" id="phase-tabs" role="tablist" aria-label="Generation phases"></div><div id="phase-panel" role="tabpanel" tabindex="0"></div><small>Interactive explanation of the method; no model inference is run in this page.</small></div>
+</div></section>
+<section class="content-section section-shell" id="results"><div class="section-heading"><span class="section-index">03</span><div><p class="kicker">Experimental evidence</p><h2>Transfer across families<br>and model scales.</h2></div></div>
+<p class="results-intro">DeepEyes-7B is the source model. Target models span Qwen2.5-VL, Qwen3-VL, and InternVL2.5, from 3B to 32B parameters. All scores below are overall benchmark scores in percent; higher is better.</p>
+<div class="demo-tabs model-tabs" role="tablist" id="model-tabs" aria-label="Target model"></div><div id="model-panel" role="tabpanel" tabindex="0"></div>
+<p class="table-note">Main-text results: Qwen2.5-VL-7B, Qwen3-VL-4B, and InternVL2.5-8B. The 3B and 32B results are from the appendix. HR-Bench 4K and 8K are settings of one benchmark. Bold marks the highest score among the displayed methods.</p>
+<div class="findings">
+<article class="finding"><div class="finding-stat"><strong>+17.80</strong><span>percentage points · V*</span></div><div class="finding-copy"><span class="finding-tag">Same-architecture transfer</span><h3>A base model can surpass its source.</h3><p>Qwen2.5-VL-7B improves from 75.92% to 93.72% on V*, exceeding the DeepEyes-7B source model’s 88.48% in this setting.</p></div></article>
+<article class="finding"><div class="finding-stat"><strong>+14.13</strong><span>percentage points · HR-Bench 4K</span></div><div class="finding-copy"><span class="finding-tag">Cross-family transfer</span><h3>Grounding transfers beyond the source family.</h3><p>InternVL2.5-8B rises from 36.25% to 50.38% on HR-Bench 4K. Its MathVista score also improves from 58.0% to 61.5%.</p></div></article>
+</div>
+<details class="source-details"><summary>Transfer from a different source: GRIT-3B</summary><p>With GRIT-3B as the source, Qwen3-VL-4B improves from 55.96% to 64.26% on VSR and from 51.53% to 54.58% on TallyQA. InternVL3-2B also improves on both benchmarks, although L2V-CoT scores higher on VSR (48.01% vs. 46.57%).</p></details>
+</section>
+<section class="content-section demo-band" id="analysis"><div class="section-shell"><div class="section-heading"><span class="section-index">04</span><div><p class="kicker">Why it works</p><h2>What, where, and when<br>all matter.</h2></div></div><div class="demo-tabs" role="tablist" id="analysis-tabs" aria-label="Ablation studies"></div><div class="analysis-panel" id="analysis-panel" role="tabpanel" tabindex="0"></div></div></section>
+<section class="content-section section-shell" id="examples"><div class="section-heading"><span class="section-index">05</span><div><p class="kicker">Qualitative examples</p><h2>Look at the right evidence.</h2></div></div><p class="results-intro">The manuscript compares base-model and steered responses on fine-grained attributes, counting, sign recognition, and chart reading. The examples show how changing the attended region can correct the final answer.</p>
+<figure class="figure-card"><a href="assets/figures/qualitative.png" target="_blank" rel="noopener" aria-label="Open qualitative examples at full resolution"><img loading="lazy" src="assets/figures/qualitative.png" width="2400" height="1172" alt="Four manuscript cases: cap color corrected from black to white, dog count from three to four, sign shape from triangular to rectangular, and a chart value identified as 991."></a><figcaption><strong>Representative visual-CoT trajectories.</strong> Red and blue boxes in the original figure distinguish the base and Viscot-steer outputs. Click the figure to inspect the original examples at full resolution.</figcaption></figure>
+</section>
+<section class="content-section band"><div class="section-shell scope-grid"><div><p class="kicker">Scope & reproducibility</p><h2>Targeted transfer,<br>with clear boundaries.</h2></div><div class="body-copy"><p>Training-free means the transfer process updates no model parameters. It still requires source-model activations, contrastive extraction examples, and inference-time steering.</p><p>Grounding and reasoning layers are chosen separately. The manuscript provides steering-layer and strength analyses; improvement is not uniform across every model and benchmark. For example, Qwen3-VL-32B stays at 78.1% on MathVista, below L2V-CoT’s 79.4%.</p><p>The main extraction setup uses 1,000 examples from DeepEyes-Datasets-47k, covering real-world, mathematical, and chart reasoning. Detailed prompt and hyperparameter settings are described in the manuscript appendix.</p></div></div></section>
+<section class="content-section citation-band" id="citation"><div class="section-shell citation-layout"><div><p class="kicker">Reference</p><h2>Citation</h2><p>Manuscript citation. Publication details and a persistent URL can be added when available.</p><a class="resource-link" href="assets/citation.bib" download>Download BibTeX ↓</a></div><div class="citation-box"><pre><code id="bibtex"></code></pre><button class="copy-button" id="copy-bibtex" aria-live="polite">Copy BibTeX</button></div></div></section>
+</main><footer class="site-footer"><div class="section-shell footer-layout"><div><strong>Viscot-steer</strong><span>Disentangling and transferring visual chain-of-thought.</span></div><a href="#top">Back to top ↑</a></div></footer>
+<script src="content.js"></script><script src="scripts/main.js"></script>
+</body></html>
