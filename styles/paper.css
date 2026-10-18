@@ -4,6 +4,11 @@
 .hero h1 span { display:block; margin:20px auto 0; max-width:1000px; font-size:clamp(1.8rem, 3.9vw, 3.4rem); line-height:1.16; letter-spacing:-.025em; }
 .hero .subtitle { margin-top:24px; font-size:1.12rem; }
 .authors { gap:9px 25px; color:var(--ink); font-size:1.1rem; }
+.paper-author { white-space:nowrap; }
+.paper-author sup { margin-left:3px; font-size:.68em; }
+.correspondence-mark { margin-left:2px; }
+.hero .affiliations { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 22px; margin:12px auto 0; color:var(--ink); font-size:.92rem; }
+.author-notes { margin:8px auto 0; color:var(--muted); font-size:.82rem; }
 .resource-row { margin-bottom:0; }
 .hero-figure { width:min(calc(100% - 40px),var(--content)); margin:38px auto 0; }
 .hero-figure img { height:auto; }

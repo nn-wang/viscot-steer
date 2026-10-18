@@ -11,6 +11,18 @@ window.PAPER_DATA = {
     "Kaiyun Yang",
     "Xun Yang"
   ],
+  "authorAffiliations": {
+    "Ningning Wang": 1,
+    "Beier Zhu": 1,
+    "Xingyu Zhu": 2,
+    "Kaiyun Yang": 1,
+    "Xun Yang": 1
+  },
+  "affiliations": [
+    { "id": 1, "name": "University of Science and Technology of China" },
+    { "id": 2, "name": "National University of Singapore" }
+  ],
+  "correspondingAuthors": ["Beier Zhu", "Xun Yang"],
   "abstract": "Visual chain-of-thought, also known as “thinking with images,” enables vision-language models to locate and use visual evidence during reasoning. Acquiring these capabilities usually requires costly post-training tied to a particular backbone. Viscot-steer transfers them through activation steering without updating model parameters. It separates grounding and reasoning into capability-specific vectors, extracts them from specialized source layers, aligns them with the target activation space, and injects each vector only at its corresponding generation phase. Experiments cover high-resolution visual understanding, general visual perception and reasoning, and mathematical visual reasoning, with additional transfer experiments using an alternative source model.",
   "benchmarks": [
     "V*",

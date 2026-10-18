@@ -2,7 +2,10 @@
 "use strict";
 const d = window.PAPER_DATA, $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-$("authors").innerHTML = d.authors.map(n=>"<span>"+esc(n)+"</span>").join("");
+const envelope = '<span class="correspondence-mark" role="img" aria-label="Corresponding author" title="Corresponding author">✉</span>';
+$("authors").innerHTML = d.authors.map(n=>'<span class="paper-author">'+esc(n)+'<sup>'+esc(d.authorAffiliations[n])+(d.correspondingAuthors.includes(n)?','+envelope:'')+'</sup></span>').join(' ');
+$("affiliations").innerHTML = d.affiliations.map(a=>'<span><sup>'+esc(a.id)+'</sup> '+esc(a.name)+'</span>').join(' ');
+$("author-notes").textContent = '✉ Corresponding authors: '+d.correspondingAuthors.join(' and ')+'.';
 $("abstract").textContent = d.abstract; $("bibtex").textContent = d.bibtex;
 function table(headers, rows, highlightLast=false) {
   return '<div class="table-scroll" role="region" aria-label="Results table; scroll horizontally on narrow screens" tabindex="0"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(highlightLast&&i===rows.length-1?"ours-row":"")+'">'+r.map((v,j)=>j===0?'<th scope="row">'+esc(v)+'</th>':'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';

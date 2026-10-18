@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://nn-wang.github.io/viscot-steer/">
   <meta property="og:image" content="https://nn-wang.github.io/viscot-steer/assets/figures/teaser.png">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="styles/theme.css"><link rel="stylesheet" href="styles/components.css"><link rel="stylesheet" href="styles/paper.css">
+  <link rel="stylesheet" href="styles/theme.css"><link rel="stylesheet" href="styles/components.css"><link rel="stylesheet" href="styles/paper.css?v=author-affiliations">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -28,6 +28,8 @@
   <h1>Viscot-steer<span>Disentangling and Transferring<br class="desktop-break"> Visual Chain-of-Thought<br class="desktop-break"> via Activation Steering</span></h1>
   <p class="subtitle">Transfer “thinking with images” to a new model.<br>Separate what to transfer, where to steer, and when to intervene.</p>
   <div class="authors" id="authors" aria-label="Authors"></div>
+  <div class="affiliations" id="affiliations" aria-label="Author affiliations"></div>
+  <p class="author-notes" id="author-notes"></p>
   <div class="resource-row"><a class="resource-link featured" href="#method">Explore the method ↗</a><a class="resource-link" href="#results">View results</a><a class="resource-link" href="#citation">BibTeX</a></div>
 </section>
 <section class="tldr section-shell" aria-labelledby="tldr-title"><div class="tldr-label" id="tldr-title">TL;DR</div><p>Transfer visual-CoT without retraining. Extract separate <em>grounding</em> and <em>reasoning</em> vectors, align them across models, and steer each one only at the layer and generation phase where it is needed.</p></section>
@@ -59,5 +61,5 @@
 <section class="content-section band"><div class="section-shell scope-grid"><div><p class="kicker">Scope & reproducibility</p><h2>Targeted transfer,<br>with clear boundaries.</h2></div><div class="body-copy"><p>Training-free means the transfer process updates no model parameters. It still requires source-model activations, contrastive extraction examples, and inference-time steering.</p><p>Grounding and reasoning layers are chosen separately. The manuscript provides steering-layer and strength analyses; improvement is not uniform across every model and benchmark. For example, Qwen3-VL-32B stays at 78.1% on MathVista, below L2V-CoT’s 79.4%.</p><p>The main extraction setup uses 1,000 examples from DeepEyes-Datasets-47k, covering real-world, mathematical, and chart reasoning. Detailed prompt and hyperparameter settings are described in the manuscript appendix.</p></div></div></section>
 <section class="content-section citation-band" id="citation"><div class="section-shell citation-layout"><div><p class="kicker">Reference</p><h2>Citation</h2><p>Manuscript citation. Publication details and a persistent URL can be added when available.</p><a class="resource-link" href="assets/citation.bib" download>Download BibTeX ↓</a></div><div class="citation-box"><pre><code id="bibtex"></code></pre><button class="copy-button" id="copy-bibtex" aria-live="polite">Copy BibTeX</button></div></div></section>
 </main><footer class="site-footer"><div class="section-shell footer-layout"><div><strong>Viscot-steer</strong><span>Disentangling and transferring visual chain-of-thought.</span></div><a href="#top">Back to top ↑</a></div></footer>
-<script src="content.js"></script><script src="scripts/main.js"></script>
+<script src="content.js?v=author-affiliations"></script><script src="scripts/main.js?v=author-affiliations"></script>
 </body></html>
