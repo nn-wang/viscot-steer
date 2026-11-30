@@ -1,0 +1,10 @@
+viscot-steer
+
+This distribution adapts the DeepEyes prompt and evaluation protocol from
+https://github.com/Visual-Agent/DeepEyes (Apache-2.0).
+
+The upstream DeepEyes notice reads:
+Copyright 2023-2024 Bytedance Ltd. and/or its affiliates
+
+The extraction manifest identifies selected rows from
+https://huggingface.co/datasets/ChenShawn/DeepEyes-Datasets-47k (Apache-2.0).

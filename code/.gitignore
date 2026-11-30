@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+/data/extraction/images/
+/data/vstar/
+/vectors/
+/runs/

@@ -6,6 +6,10 @@ Authors: Ningning Wang, Beier Zhu, Xingyu Zhu, Kaiyun Yang, Xun Yang.
 
 Website: https://nn-wang.github.io/viscot-steer/
 
+## Reproduction
+
+The V* reproduction code, extraction manifest, and setup instructions are in [code/](code/README.md).
+
 ## Editing
 
 - `content.js`: authors, abstract, benchmark results, ablations, and citation.
